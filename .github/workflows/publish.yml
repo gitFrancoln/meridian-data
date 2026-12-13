@@ -141,6 +141,9 @@ jobs:
           LOKI_URL: https://logs-prod-024.grafana.net
           LOKI_USER: '1892359'
           GRAFANA_LOKI_TOKEN: ${{ secrets.GRAFANA_LOKI_TOKEN }}
+          # Gemini key for the base notes of the Importantes list; without it
+          # the ingest rates nothing.
+          GEMINI_IMPORTANCE_KEY: ${{ secrets.GEMINI_IMPORTANCE_KEY }}
         run: |
           mkdir -p config
           cp -r api/config/sources config/sources
