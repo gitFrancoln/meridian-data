@@ -4,7 +4,10 @@
   "disabledSources": [],
   "translation": {
     "enabled": true,
-    "providers": ["gemini", "workers-ai"],
+    "providers": [
+      "gemini",
+      "workers-ai"
+    ],
     "dailyLimits": {
       "gemini": 300000,
       "workers-ai": 400000,
@@ -13,7 +16,13 @@
     },
     "paid": {
       "enabled": false,
-      "providers": ["gemini-paid", "workers-ai-paid"]
+      "providers": [
+        "gemini-paid",
+        "workers-ai-paid"
+      ]
     }
+  },
+  "importance": {
+    "enabled": true
   }
 }
