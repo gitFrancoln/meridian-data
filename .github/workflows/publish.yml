@@ -144,6 +144,7 @@ jobs:
         run: |
           mkdir -p config
           cp -r api/config/sources config/sources
+          cp api/config/importance.yaml config/importance.yaml
           cp repo/config/ingest.json config/ingest.json
           (cd api && go build -o ../ingest ./cmd/ingest)
           ./ingest -config config -out data/site -state data/state -tier "$TIER"
