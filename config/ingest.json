@@ -20,6 +20,13 @@
         "gemini-paid",
         "workers-ai-paid"
       ]
+    },
+    "reserve": {
+      "share": 0.2,
+      "langs": [
+        "es",
+        "en"
+      ]
     }
   },
   "importance": {
