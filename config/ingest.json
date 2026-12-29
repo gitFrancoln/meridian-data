@@ -27,6 +27,9 @@
         "es",
         "en"
       ]
+    },
+    "minuteLimits": {
+      "gemini": 10
     }
   },
   "importance": {
