@@ -36,6 +36,6 @@
     "enabled": true
   },
   "world": {
-    "enabled": false
+    "enabled": true
   }
 }
