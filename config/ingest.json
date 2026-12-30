@@ -34,5 +34,8 @@
   },
   "importance": {
     "enabled": true
+  },
+  "world": {
+    "enabled": true
   }
 }
