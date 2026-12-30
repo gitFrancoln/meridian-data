@@ -144,6 +144,8 @@ jobs:
           # Gemini key for the base notes of the Importantes list; without it
           # the ingest rates nothing.
           GEMINI_IMPORTANCE_KEY: ${{ secrets.GEMINI_IMPORTANCE_KEY }}
+          # Asked only once the first key has spent its quota of the day.
+          GEMINI_BACKUP_KEY: ${{ secrets.GEMINI_BACKUP_KEY }}
         run: |
           mkdir -p config
           cp -r api/config/sources config/sources
