@@ -79,12 +79,19 @@ jobs:
 
       - name: Restore the data branch
         working-directory: repo
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
         run: |
+          set -o pipefail
           mkdir -p ../data/site ../data/state
           if git fetch --depth 1 origin data; then
             git archive FETCH_HEAD | tar -x -C ../data
           else
             echo "No data branch yet: starting empty."
+          fi
+          if [ -f ../data/state/memory.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:STATE_KEY -in ../data/state/memory.enc | tar -xzf - -C ../data/state
+            rm ../data/state/memory.enc
           fi
 
       - name: Check out meridian-api (prod)
@@ -138,8 +145,16 @@ jobs:
         working-directory: data
         env:
           GH_TOKEN: ${{ github.token }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
         run: |
-          rm -f state/lastgood.json
+          set -o pipefail
+          if [ -n "$STATE_KEY" ]; then
+            tar -C state --exclude=./schedule -czf - . | openssl enc -aes-256-cbc -pbkdf2 -pass env:STATE_KEY -out memory.enc
+            find state -mindepth 1 -maxdepth 1 ! -name schedule -exec rm -rf {} +
+            mv memory.enc state/memory.enc
+          else
+            rm -f state/lastgood.json
+          fi
           git init -q -b data
           git add -A
           git -c user.name='github-actions[bot]' \
