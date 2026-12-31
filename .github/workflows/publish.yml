@@ -126,7 +126,16 @@ jobs:
           cp api/config/importance.yaml config/importance.yaml
           cp repo/config/ingest.json config/ingest.json
           (cd api && go build -o ../ingest ./cmd/ingest)
-          ./ingest -config config -out data/site -state data/state -tier "$TIER"
+          set -o pipefail
+          ./ingest -config config -out data/site -state data/state -tier "$TIER" 2>&1 | jq -Rrc --unbuffered '
+            def clean: gsub("https?://[^ \"]+"; "<url>");
+            (fromjson? | objects | . as $line
+              | with_entries(select(
+                  (.value | type == "number" or type == "boolean")
+                  or (.key | IN("time", "level", "msg", "country", "reason", "status", "kind", "file", "until"))
+                  or (.key == "err" and $line.level == "ERROR")))
+              | map_values(if type == "string" then clean else . end))
+            // clean'
           mkdir -p data/state/schedule
           now=$(date -u +%s)
           if [ "$TIER" = 0 ]; then
