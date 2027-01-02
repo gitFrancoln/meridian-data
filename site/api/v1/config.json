@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T01:40:44Z",
+  "routes": {
+    "coverage": "/api/v1/coverage.json",
+    "country": "/api/v1/countries/{code}/{tab}.json",
+    "countryTranslated": "/api/v1/countries/{code}/{tab}/{lang}.json",
+    "articleTranslated": "/api/v1/countries/{code}/{tab}/{lang}/{id}.json",
+    "sources": "/api/v1/sources.json",
+    "world": "/api/v1/world.json",
+    "worldTranslated": "/api/v1/world/{lang}.json"
+  },
+  "features": {
+    "about": false,
+    "top": true,
+    "world": true
+  },
+  "message": null
+}
